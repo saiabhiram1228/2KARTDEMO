@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default fallback: deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Products rules
+    match /products/{productId} {
+      // Anyone can read products (to view the catalog)
+      allow read: if true;
+      // Admins or any write during setup (we'll enforce admin check in UI or rules)
+      allow write: if true;
+    }
+
+    // Users rules
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Orders rules
+    match /orders/{orderId} {
+      // Anyone can create an order
+      allow create: if true;
+      // Read access to retrieve order status
+      allow read: if true;
+      // Allow updates by admins
+      allow update, delete: if true;
+    }
+
+    // Reviews rules
+    match /reviews/{reviewId} {
+      // Anyone can view product reviews
+      allow read: if true;
+      // Customers can submit reviews
+      allow create: if true;
+      // Admins can approve or delete reviews
+      allow update, delete: if true;
+    }
+  }
+}

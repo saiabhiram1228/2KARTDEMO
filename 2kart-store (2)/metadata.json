@@ -1,0 +1,6 @@
+{
+  "name": "2KART STORE",
+  "description": "A feature-rich end-to-end e-commerce online store similar to Amazon and Flipkart with Categories, Search, Cart, Wishlist, Razorpay checkout, and an Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

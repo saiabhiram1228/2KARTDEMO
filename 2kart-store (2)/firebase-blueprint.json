@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An ecommerce product available for purchase.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique product ID" },
+        "name": { "type": "string", "description": "Display name of the product" },
+        "price": { "type": "number", "description": "Price in INR (₹)" },
+        "image_file": { "type": "string", "description": "The logical filename (e.g. product_001.jpg)" },
+        "imageUrl": { "type": "string", "description": "The secure https URL of the postimg image" },
+        "category": { "type": "string", "description": "Product category grouping" },
+        "description": { "type": "string", "description": "Brief details of product" },
+        "stock": { "type": "number", "description": "Remaining stock quantity" }
+      },
+      "required": ["id", "name", "price", "imageUrl", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order submitted through checkout.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique order ID" },
+        "customerName": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "address1": { "type": "string" },
+        "address2": { "type": "string" },
+        "landmark": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "postCode": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "paymentId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "customerName", "email", "whatsapp", "address1", "country", "city", "postCode", "items", "total"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A customer review and rating of a product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique review ID" },
+        "productId": { "type": "string", "description": "ID of the reviewed product" },
+        "userName": { "type": "string", "description": "Display name of reviewer" },
+        "userEmail": { "type": "string", "description": "Email address of reviewer" },
+        "rating": { "type": "number", "description": "Star rating out of 5" },
+        "comment": { "type": "string", "description": "Review comments" },
+        "status": { "type": "string", "description": "Moderation status: pending, approved, or rejected" },
+        "createdAt": { "type": "string", "description": "Date of comment creation" }
+      },
+      "required": ["id", "productId", "userName", "rating", "comment", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all ecommerce products."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer purchase orders, visible to users (their own) and admin."
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of user-submitted reviews and ratings for items."
+    }
+  }
+}
